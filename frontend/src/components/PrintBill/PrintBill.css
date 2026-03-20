@@ -1,0 +1,40 @@
+.bill-actions {
+  display: flex;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+  flex-wrap: wrap;
+}
+
+.receipt-wrapper {
+  padding: 20px;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.receipt {
+  background: white;
+  width: 300px;
+  padding: 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  border-radius: 4px;
+}
+
+.receipt .center { text-align: center; }
+.receipt .bold { font-weight: bold; }
+.receipt .big { font-size: 15px; margin-bottom: 2px; }
+.receipt .line { border-top: 1px dashed #999; margin: 6px 0; }
+.receipt .row { display: flex; justify-content: space-between; margin: 3px 0; }
+.receipt .total-row {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 15px;
+  margin: 4px 0;
+  color: #1a237e;
+}

@@ -1,0 +1,60 @@
+version: '3.9'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: smartretail-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: smartretail_pro
+      MYSQL_USER: smartretail
+      MYSQL_PASSWORD: SmartRetail@2024
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smartretail-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_USERNAME: smartretail
+      DB_PASSWORD: SmartRetail@2024
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/smartretail_pro?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+      JWT_SECRET: SmartRetailPROSuperSecureJWTKey2024AtLeast512BitsForHS512Algorithm
+      MAIL_USERNAME: ${MAIL_USERNAME:-noreply@smartretail.in}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-changeme}
+      WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-disabled}
+      WHATSAPP_ENABLED: ${WHATSAPP_ENABLED:-false}
+    ports:
+      - "8080:8080"
+    volumes:
+      - uploads_data:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: smartretail-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  mysql_data:
+  uploads_data:

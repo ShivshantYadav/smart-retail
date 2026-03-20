@@ -1,0 +1,15 @@
+.dashboard { }
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.card-title { font-weight: 700; font-size: 15px; color: #1a237e; }
+.top-products { display: flex; flex-direction: column; gap: 8px; }
+.top-product-item { display: flex; align-items: center; gap: 10px; padding: 8px; background: #f5f6ff; border-radius: 8px; }
+.rank { width: 28px; height: 28px; background: #1a237e; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.product-name { flex: 1; font-size: 13px; font-weight: 500; }
+.product-qty { font-size: 12px; color: #666; }
+.product-rev { font-size: 13px; font-weight: 600; color: #2e7d32; }
+.low-stock-list { display: flex; flex-direction: column; gap: 10px; }
+.low-stock-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #fff8e1; border-radius: 8px; border-left: 3px solid #f57f17; }
+.ls-name { font-weight: 600; font-size: 13px; }
+.ls-brand { font-size: 11px; color: #9e9e9e; margin-top: 2px; }
+.ls-qty { text-align: right; }
+.ls-reorder { font-size: 11px; color: #9e9e9e; margin-top: 4px; }

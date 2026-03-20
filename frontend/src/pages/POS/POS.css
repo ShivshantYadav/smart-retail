@@ -1,0 +1,52 @@
+.pos-page { display: grid; grid-template-columns: 1fr 380px; gap: 20px; height: calc(100vh - 108px); }
+
+.pos-cart { background: white; border-radius: 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; }
+.pos-cart-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #e0e0e0; background: #f5f6ff; }
+
+.scan-form { display: flex; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #eee; }
+.scan-input { font-size: 15px; font-weight: 500; border: 2px solid #1a237e !important; }
+.scan-input:focus { box-shadow: 0 0 0 3px rgba(26,35,126,0.12) !important; }
+
+.search-section { padding: 8px 16px; position: relative; border-bottom: 1px solid #eee; }
+.search-dropdown { position: absolute; top: 100%; left: 16px; right: 16px; background: white; border: 1.5px solid #e0e0e0; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 50; max-height: 280px; overflow-y: auto; }
+.search-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; cursor: pointer; transition: background 0.15s; border-bottom: 1px solid #f5f5f5; }
+.search-item:hover { background: #f5f6ff; }
+.si-name { font-weight: 600; font-size: 13px; }
+.si-meta { font-size: 11px; color: #9e9e9e; margin-top: 2px; }
+.si-price { text-align: right; font-weight: 600; font-size: 14px; color: #1a237e; }
+.si-disc { display: block; font-size: 11px; color: #2e7d32; margin-bottom: 2px; }
+
+.cart-items { flex: 1; overflow-y: auto; padding: 8px; }
+
+.qty-ctrl { display: flex; align-items: center; gap: 6px; }
+.qty-btn { width: 26px; height: 26px; border: 1.5px solid #e0e0e0; background: white; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.15s; line-height: 1; }
+.qty-btn:hover { background: #1a237e; color: white; border-color: #1a237e; }
+.qty-val { font-weight: 700; min-width: 24px; text-align: center; font-size: 15px; }
+
+/* Panel */
+.pos-panel { background: white; border-radius: 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; overflow-y: auto; }
+.panel-section { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; }
+.panel-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #9e9e9e; margin-bottom: 10px; }
+
+.customer-chip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding: 8px 12px; background: #e8eaf6; border-radius: 8px; font-size: 13px; font-weight: 500; color: #1a237e; }
+.badge-silver { background: #f5f5f5; color: #616161; }
+
+.coupon-info { margin-top: 8px; background: #e8f5e9; color: #2e7d32; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 500; }
+
+.bill-summary { background: #f5f6ff; }
+.summary-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 14px; color: #555; }
+.summary-row.discount { color: #2e7d32; font-weight: 500; }
+.summary-row.total { font-size: 20px; font-weight: 800; color: #1a237e; border-top: 2px solid #1a237e; padding-top: 10px; margin-top: 6px; }
+.summary-row.earn { font-size: 12px; color: #f57c00; }
+
+.pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pay-method-btn { padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; background: white; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; color: #555; transition: all 0.2s; }
+.pay-method-btn.active { border-color: #1a237e; background: #e8eaf6; color: #1a237e; }
+.pay-method-btn:hover:not(.active) { border-color: #c5cae9; }
+
+.change-badge { margin-top: 8px; background: #e8f5e9; color: #2e7d32; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 14px; text-align: center; }
+
+.checkout-btn { margin: 16px; border-radius: 10px; font-size: 18px; font-weight: 700; justify-content: center; }
+
+@media(max-width: 1100px) { .pos-page { grid-template-columns: 1fr 320px; } }
+@media(max-width: 768px) { .pos-page { grid-template-columns: 1fr; height: auto; } }
